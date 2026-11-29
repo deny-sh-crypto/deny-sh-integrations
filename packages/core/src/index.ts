@@ -19,7 +19,6 @@
  * the shape of `createVaultResolver` into each framework's tool interface.
  */
 
-import { vaultGet as defaultVaultGet, vaultGetById as defaultVaultGetById } from 'deny-sh/client';
 import { createHash } from 'node:crypto';
 
 /** Options forwarded to the deny-sh vault client. */
@@ -97,9 +96,30 @@ export class DenyLeakError extends Error {
   }
 }
 
+let defaultClientModule: Promise<typeof import('deny-sh/client')> | undefined;
+
+function loadDefaultClient(): Promise<typeof import('deny-sh/client')> {
+  defaultClientModule ??= import('deny-sh/client').catch((error: unknown) => {
+    defaultClientModule = undefined;
+    const { code, message } = error as { code?: string; message?: string };
+    if (code === 'ERR_MODULE_NOT_FOUND' || /cannot find package ['"]deny-sh['"]/i.test(message ?? '')) {
+      throw new DenyToolError(
+        'deny_missing_dependency',
+        'The deny.sh vault tool needs the deny-sh package. Run: npm install deny-sh',
+      );
+    }
+    throw error;
+  });
+  return defaultClientModule;
+}
+
 const DEFAULT_CLIENT: VaultClient = {
-  vaultGet: defaultVaultGet,
-  vaultGetById: defaultVaultGetById,
+  async vaultGet(label, password, opts) {
+    return (await loadDefaultClient()).vaultGet(label, password, opts);
+  },
+  async vaultGetById(id, password, opts) {
+    return (await loadDefaultClient()).vaultGetById(id, password, opts);
+  },
 };
 
 /**
@@ -279,7 +299,7 @@ interface NormalizedDecoy {
 
 const DEFAULT_API_BASE_URL = 'https://deny.sh/api';
 const DEFAULT_REPORT_TIMEOUT_MS = 3000;
-const DECOY_SOURCE = 'deny-sh-integrations-core/0.2.0';
+const DECOY_SOURCE = 'deny-sh-integrations-core/0.2.1';
 
 function decoyFingerprint(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');

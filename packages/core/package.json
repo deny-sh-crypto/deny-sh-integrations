@@ -1,6 +1,6 @@
 {
   "name": "deny-sh-integrations-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Framework-agnostic vault-entry-as-tool resolver for deny.sh. The shared security core behind every deny.sh agent-framework adapter.",
   "type": "module",
   "main": "dist/index.js",
@@ -24,12 +24,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prepublishOnly": "npm run build && node ../../scripts/prepublish-verify-npm.mjs ."
   },
-  "dependencies": {
-    "deny-sh": "^2.2.0"
-  },
   "devDependencies": {
     "@types/node": "^25.6.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "deny-sh": "^2.2.0"
   },
   "keywords": [
     "deny.sh",
@@ -49,5 +47,13 @@
   "author": "deny.sh",
   "engines": {
     "node": ">=18"
+  },
+  "peerDependencies": {
+    "deny-sh": "^2.2.0"
+  },
+  "peerDependenciesMeta": {
+    "deny-sh": {
+      "optional": true
+    }
   }
 }

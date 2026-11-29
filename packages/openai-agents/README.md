@@ -5,9 +5,13 @@ credential resolves inside `execute()`; only a narrowed DTO reaches the model.
 Fail-closed leak sweep.
 
 ```bash
-npm install deny-sh-openai-agents @openai/agents
-# plus zod (peered by @openai/agents v4)
-npm install zod
+npm install deny-sh-openai-agents @openai/agents zod deny-sh
+```
+
+For decoy watch only, the vault client is not needed:
+
+```bash
+npm install deny-sh-openai-agents @openai/agents zod
 ```
 
 ## Usage

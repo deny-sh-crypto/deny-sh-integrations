@@ -14,6 +14,12 @@ It exposes one primitive, `createVaultResolver`, which:
    anywhere in it (string, nested object/array, Map/Set, object key), the
    resolver throws and returns nothing. The secret never crosses the boundary.
 
+For the vault resolver, install the optional vault client too:
+
+```bash
+npm install deny-sh-integrations-core deny-sh
+```
+
 ```ts
 import { createVaultResolver } from 'deny-sh-integrations-core';
 
