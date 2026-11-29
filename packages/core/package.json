@@ -1,6 +1,6 @@
 {
   "name": "deny-sh-integrations-core",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Framework-agnostic vault-entry-as-tool resolver for deny.sh. The shared security core behind every deny.sh agent-framework adapter.",
   "type": "module",
   "main": "dist/index.js",

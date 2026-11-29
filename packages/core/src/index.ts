@@ -299,7 +299,7 @@ interface NormalizedDecoy {
 
 const DEFAULT_API_BASE_URL = 'https://deny.sh/api';
 const DEFAULT_REPORT_TIMEOUT_MS = 3000;
-const DECOY_SOURCE = 'deny-sh-integrations-core/0.2.1';
+const DECOY_SOURCE = 'deny-sh-integrations-core/0.3.0';
 
 function decoyFingerprint(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');
